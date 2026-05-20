@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIT Bengaluru — First-Year Onboarding Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg: #f4f2ee;
+  --bg2: #eceae4;
+  --surface: #ffffff;
+  --surface2: #f8f7f4;
+  --border: #e0ddd5;
+  --text: #1a1916;
+  --text2: #5c5a54;
+  --text3: #9c9990;
+  --accent: #c84b2f;
+  --accent2: #e8622a;
+  --accent-light: #fde8e2;
+  --gold: #c9922a;
+  --gold-light: #fdf3e2;
+  --green: #2a7a4b;
+  --green-light: #e2f4eb;
+  --blue: #1e5c8e;
+  --blue-light: #e2eef8;
+  --purple: #6b3fa0;
+  --purple-light: #f0e8fa;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --nav-w: 260px;
+  --transition: 0.22s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --bg: #111110;
+  --bg2: #1a1916;
+  --surface: #1f1e1c;
+  --surface2: #252421;
+  --border: #2e2c28;
+  --text: #f0ede8;
+  --text2: #a8a49c;
+  --text3: #6c6860;
+  --accent: #e8622a;
+  --accent2: #f07840;
+  --accent-light: #2a1a12;
+  --gold: #d4a035;
+  --gold-light: #2a2010;
+  --green: #3aaa65;
+  --green-light: #0e2018;
+  --blue: #4a9fd4;
+  --blue-light: #0e1e2a;
+  --purple: #9c6fcc;
+  --purple-light: #1a0e2a;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
+
+/* ── SIDEBAR ── */
+#sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--nav-w); height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 200;
+  transition: transform var(--transition), background var(--transition);
+  overflow-y: auto;
+}
+.sidebar-logo {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+}
+.logo-mark {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800; color: #fff;
+  font-size: 16px; flex-shrink: 0;
+}
+.logo-text { line-height: 1.2; }
+.logo-text strong { display: block; font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); }
+.logo-text span { font-size: 11px; color: var(--text3); }
+.sidebar-nav { flex: 1; padding: 10px 10px; }
+.nav-section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--text3);
+  padding: 14px 10px 6px; display: block;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  cursor: pointer; color: var(--text2);
+  font-size: 13.5px; font-weight: 500;
+  transition: all var(--transition);
+  border: none; background: none; width: 100%; text-align: left;
+  margin-bottom: 2px;
+}
+.nav-item i { width: 18px; text-align: center; font-size: 14px; flex-shrink: 0; }
+.nav-item:hover { background: var(--bg2); color: var(--text); }
+.nav-item.active { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+.nav-item .nav-badge {
+  margin-left: auto; background: var(--accent); color: #fff;
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px;
+}
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+}
+.progress-mini { margin-bottom: 10px; }
+.progress-mini-label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text2); margin-bottom: 6px; }
+.progress-bar-outer { background: var(--bg2); border-radius: 99px; height: 6px; overflow: hidden; }
+.progress-bar-inner { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 0.6s ease; }
+.theme-toggle {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 9px 12px; border-radius: var(--radius-sm);
+  background: var(--bg2); border: none; cursor: pointer;
+  font-size: 12.5px; font-weight: 500; color: var(--text2);
+  transition: all var(--transition);
+}
+.theme-toggle:hover { color: var(--text); }
+
+/* ── TOP BAR (mobile) ── */
+#topbar {
+  display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 12px 16px; align-items: center; gap: 12px;
+}
+.topbar-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; flex: 1; }
+#menu-btn, #theme-btn-mobile {
+  width: 38px; height: 38px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text); font-size: 15px;
+}
+#overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 190;
+}
+
+/* ── MAIN ── */
+#main {
+  margin-left: var(--nav-w);
+  min-height: 100vh;
+  padding: 32px;
+  transition: margin var(--transition);
+}
+.section { display: none; animation: fadeUp 0.35s ease; }
+.section.active { display: block; }
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(14px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── SEARCH BAR ── */
+.search-wrap { position: relative; margin-bottom: 28px; }
+.search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 15px; }
+#search-input {
+  width: 100%; padding: 12px 16px 12px 42px;
+  border: 1.5px solid var(--border); border-radius: 99px;
+  background: var(--surface); color: var(--text); font-size: 14px;
+  font-family: 'DM Sans', sans-serif; outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+#search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+
+/* ── PAGE HEADER ── */
+.page-header { margin-bottom: 28px; }
+.page-header h2 { font-size: 26px; font-weight: 800; color: var(--text); }
+.page-header p { color: var(--text2); margin-top: 4px; font-size: 14.5px; }
+.breadcrumb { font-size: 12px; color: var(--text3); margin-bottom: 8px; }
+.breadcrumb span { color: var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #1a1916 0%, #2d2b26 60%, #3a1f10 100%);
+  border-radius: var(--radius); padding: 40px; margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(200,75,47,0.25); border: 1px solid rgba(200,75,47,0.4);
+  color: #f8a080; padding: 5px 14px; border-radius: 99px;
+  font-size: 12px; font-weight: 600; margin-bottom: 16px;
+  letter-spacing: .04em;
+}
+.hero h1 {
+  font-size: clamp(24px, 4vw, 36px); color: #fff; font-weight: 800;
+  line-height: 1.15; margin-bottom: 10px;
+}
+.hero h1 em { color: var(--accent2); font-style: normal; }
+.hero p { color: rgba(255,255,255,0.65); font-size: 14.5px; max-width: 520px; line-height: 1.6; margin-bottom: 24px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 20px; border-radius: 99px; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; border: none; transition: all var(--transition); text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(200,75,47,0.4); }
+.btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+.btn-ghost:hover { background: rgba(255,255,255,0.18); }
+.hero-stats { display: flex; gap: 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; }
+.hero-stat strong { display: block; font-size: 22px; font-weight: 800; color: #fff; font-family: 'Syne', sans-serif; }
+.hero-stat span { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+/* ── QUICK ACTIONS ── */
+.quick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.quick-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 16px;
+  cursor: pointer; transition: all var(--transition);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  text-align: center;
+}
+.quick-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.quick-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.quick-card h4 { font-size: 12.5px; font-weight: 700; color: var(--text); }
+.quick-card p { font-size: 11px; color: var(--text3); }
+
+/* ── ONBOARDING PROGRESS ── */
+.onboard-progress { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 28px; }
+.onboard-progress h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.progress-steps { display: flex; gap: 0; overflow-x: auto; padding-bottom: 4px; }
+.progress-step {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  flex: 1; min-width: 90px; position: relative; cursor: pointer;
+}
+.progress-step:not(:last-child)::after {
+  content: ''; position: absolute; top: 16px; left: calc(50% + 16px);
+  right: calc(-50% + 16px); height: 2px; background: var(--border);
+  z-index: 0;
+}
+.progress-step.done:not(:last-child)::after { background: var(--green); }
+.step-dot {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; z-index: 1;
+  border: 2px solid var(--border); background: var(--bg2); color: var(--text3);
+  transition: all var(--transition);
+}
+.progress-step.done .step-dot { background: var(--green); border-color: var(--green); color: #fff; }
+.progress-step.current .step-dot { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 0 4px var(--accent-light); }
+.step-label { font-size: 11px; font-weight: 500; color: var(--text3); text-align: center; }
+.progress-step.done .step-label { color: var(--green); }
+.progress-step.current .step-label { color: var(--accent); font-weight: 700; }
+
+/* ── ANNOUNCEMENTS TICKER ── */
+.ticker-wrap {
+  background: var(--accent); color: #fff; border-radius: var(--radius-sm);
+  padding: 10px 16px; display: flex; align-items: center; gap: 12px;
+  margin-bottom: 28px; overflow: hidden;
+}
+.ticker-label { font-size: 11px; font-weight: 800; letter-spacing: .1em; white-space: nowrap; text-transform: uppercase; background: rgba(0,0,0,0.2); padding: 3px 10px; border-radius: 99px; }
+.ticker-content { font-size: 13.5px; font-weight: 500; white-space: nowrap; overflow: hidden; flex: 1; }
+.ticker-content span { display: inline-block; animation: ticker 22s linear infinite; }
+@keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+/* ── CARDS ── */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px;
+  transition: all var(--transition); overflow: hidden;
+}
+.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.card-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+.card-icon {
+  width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.card-header-text h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+.card-header-text p { font-size: 12.5px; color: var(--text3); margin-top: 2px; }
+.card-body { font-size: 13.5px; color: var(--text2); line-height: 1.6; }
+.tag {
+  display: inline-block; padding: 3px 10px; border-radius: 99px;
+  font-size: 11px; font-weight: 700; letter-spacing: .03em;
+  margin-top: 12px;
+}
+.tag-green { background: var(--green-light); color: var(--green); }
+.tag-gold { background: var(--gold-light); color: var(--gold); }
+.tag-red { background: var(--accent-light); color: var(--accent); }
+.tag-blue { background: var(--blue-light); color: var(--blue); }
+.tag-purple { background: var(--purple-light); color: var(--purple); }
+
+/* ── TIMELINE ── */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.timeline-day { margin-bottom: 28px; }
+.timeline-day-label {
+  font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent); border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 12px; margin-bottom: 14px;
+}
+.tl-item {
+  display: flex; gap: 16px; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); margin-bottom: 10px;
+  transition: all var(--transition);
+}
+.tl-item:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+.tl-time { min-width: 80px; font-size: 12px; font-weight: 700; color: var(--accent); font-family: 'Syne', sans-serif; }
+.tl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 5px; flex-shrink: 0; }
+.tl-content h4 { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.tl-content p { font-size: 12px; color: var(--text3); margin-top: 3px; }
+.tl-venue { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--blue); margin-top: 5px; }
+
+/* ── CHECKLIST ── */
+.checklist { display: flex; flex-direction: column; gap: 10px; }
+.check-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+.check-item:hover { border-color: var(--accent); }
+.check-box {
+  width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+  border: 2px solid var(--border); display: flex; align-items: center;
+  justify-content: center; cursor: pointer; transition: all var(--transition);
+}
+.check-box.checked { background: var(--green); border-color: var(--green); }
+.check-box.checked::after { content: '✓'; color: #fff; font-size: 13px; font-weight: 700; }
+.check-label { flex: 1; font-size: 13.5px; font-weight: 500; }
+.check-status { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+.status-pending { background: var(--gold-light); color: var(--gold); }
+.status-submitted { background: var(--blue-light); color: var(--blue); }
+.status-verified { background: var(--green-light); color: var(--green); }
+
+/* ── TABLE ── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left; font-size: 11.5px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text3); padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+td { padding: 12px 14px; font-size: 13.5px; color: var(--text2); border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg2); }
+
+/* ── ACCORDION (FAQ) ── */
+.accordion { display: flex; flex-direction: column; gap: 8px; }
+.acc-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.acc-header {
+  padding: 16px 18px; display: flex; align-items: center; gap: 12px;
+  cursor: pointer; transition: background var(--transition);
+}
+.acc-header:hover { background: var(--bg2); }
+.acc-q { flex: 1; font-size: 13.5px; font-weight: 600; color: var(--text); }
+.acc-icon { color: var(--text3); transition: transform var(--transition); font-size: 13px; }
+.acc-item.open .acc-icon { transform: rotate(180deg); color: var(--accent); }
+.acc-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.acc-body-inner { padding: 0 18px 16px; font-size: 13.5px; color: var(--text2); line-height: 1.7; border-top: 1px solid var(--border); padding-top: 14px; }
+.acc-item.open .acc-body { max-height: 300px; }
+
+/* ── CONTACT CARDS ── */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.contact-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: all var(--transition);
+}
+.contact-card:hover { box-shadow: var(--shadow); border-color: var(--accent); }
+.contact-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; font-family: 'Syne', sans-serif; color: #fff;
+}
+.contact-name { font-size: 14px; font-weight: 700; }
+.contact-role { font-size: 12px; color: var(--text3); }
+.contact-info { display: flex; flex-direction: column; gap: 5px; }
+.contact-info a { font-size: 12.5px; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+.contact-info a:hover { text-decoration: underline; }
+
+/* ── ANNOUNCEMENT BOARD ── */
+.ann-list { display: flex; flex-direction: column; gap: 12px; }
+.ann-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 16px 18px;
+  display: flex; gap: 14px; align-items: flex-start;
+  transition: all var(--transition);
+}
+.ann-item:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+.ann-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.ann-content h4 { font-size: 13.5px; font-weight: 700; }
+.ann-content p { font-size: 12.5px; color: var(--text2); margin-top: 3px; line-height: 1.5; }
+.ann-date { font-size: 11px; color: var(--text3); margin-top: 5px; }
+
+/* ── CAMPUS LIFE CARDS ── */
+.campus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.campus-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; transition: all var(--transition);
+}
+.campus-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.campus-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.campus-card-icon { font-size: 22px; }
+.campus-card h4 { font-size: 14px; font-weight: 700; }
+.campus-info { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.campus-info li { font-size: 12.5px; color: var(--text2); display: flex; align-items: flex-start; gap: 7px; }
+.campus-info li::before { content: '→'; color: var(--accent); font-size: 11px; margin-top: 1px; }
+
+/* ── SUPPORT CARDS ── */
+.support-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.support-card {
+  border-radius: var(--radius); padding: 22px;
+  border: 1px solid transparent; transition: all var(--transition);
+}
+.support-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.support-card h4 { font-size: 15px; font-weight: 700; margin: 10px 0 6px; }
+.support-card p { font-size: 13px; line-height: 1.6; }
+.support-card .hotline { font-size: 20px; font-weight: 800; font-family: 'Syne', sans-serif; margin-top: 10px; }
+.emergency-banner {
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+  border-radius: var(--radius); padding: 22px 24px;
+  color: #fff; display: flex; align-items: center; gap: 18px; margin-bottom: 24px;
+}
+.emergency-banner i { font-size: 32px; }
+.emergency-banner h3 { font-size: 18px; font-weight: 800; }
+.emergency-banner p { font-size: 13.5px; opacity: 0.85; }
+.emergency-banner strong { font-size: 24px; font-weight: 800; }
+
+/* ── TIMETABLE ── */
+.timetable { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+.timetable-header { background: var(--bg2); display: grid; grid-template-columns: 90px repeat(5, 1fr); }
+.timetable-header div, .timetable-cell { padding: 10px 12px; font-size: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+.timetable-header div { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); font-size: 11px; }
+.timetable-row { display: grid; grid-template-columns: 90px repeat(5, 1fr); }
+.timetable-time { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--surface2); display: flex; align-items: center; justify-content: center; text-align: center; }
+.timetable-cell { font-size: 12px; font-weight: 500; color: var(--text2); }
+.timetable-cell.lab { background: var(--blue-light); color: var(--blue); }
+.timetable-cell.maths { background: var(--purple-light); color: var(--purple); }
+.timetable-cell.physics { background: var(--gold-light); color: var(--gold); }
+.timetable-cell.break { background: var(--green-light); color: var(--green); }
+.timetable-cell.workshop { background: var(--accent-light); color: var(--accent); }
+
+/* ── ACADEMIC GRID ── */
+.acad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.acad-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: all var(--transition); }
+.acad-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.acad-icon { font-size: 26px; margin-bottom: 10px; }
+.acad-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.acad-card p { font-size: 12.5px; color: var(--text2); line-height: 1.6; }
+.acad-card ul { margin-top: 8px; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.acad-card ul li { font-size: 12px; color: var(--text2); display: flex; gap: 6px; align-items: flex-start; }
+.acad-card ul li::before { content: '•'; color: var(--accent); }
+
+/* ── PRINT ── */
+@media print {
+  #sidebar, #topbar, .hero-actions, .search-wrap, .ticker-wrap { display: none !important; }
+  #main { margin-left: 0 !important; padding: 20px !important; }
+  .check-box { border: 2px solid #333 !important; background: transparent !important; }
+  .check-box.checked::after { content: '✓' !important; color: #333 !important; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 800px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+  #topbar { display: flex; }
+  #main { margin-left: 0; padding: 70px 16px 24px; }
+  .hero { padding: 26px 20px; }
+  .progress-steps { gap: 4px; }
+}
+@media (max-width: 500px) {
+  .card-grid, .quick-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 16px; }
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">MIT</div>
+    <div class="logo-text">
+      <strong>MIT Bengaluru</strong>
+      <span>First-Year Portal</span>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <span class="nav-section-label">Main</span>
+    <button class="nav-item active" onclick="showSection('dashboard')"><i class="fa-solid fa-house"></i> Dashboard</button>
+    <button class="nav-item" onclick="showSection('schedule')"><i class="fa-solid fa-calendar-days"></i> Orientation Schedule</button>
+    <button class="nav-item" onclick="showSection('documents')"><i class="fa-solid fa-file-check"></i> Documents Checklist</button>
+    <button class="nav-item" onclick="showSection('academic')"><i class="fa-solid fa-graduation-cap"></i> Academic Info</button>
+    <span class="nav-section-label">Campus</span>
+    <button class="nav-item" onclick="showSection('campus')"><i class="fa-solid fa-building-columns"></i> Campus Life</button>
+    <button class="nav-item" onclick="showSection('support')"><i class="fa-solid fa-hands-holding-heart"></i> Student Support</button>
+    <span class="nav-section-label">Info</span>
+    <button class="nav-item" onclick="showSection('announcements')"><i class="fa-solid fa-bullhorn"></i> Announcements <span class="nav-badge">4</span></button>
+    <button class="nav-item" onclick="showSection('faq')"><i class="fa-solid fa-circle-question"></i> FAQs</button>
+    <button class="nav-item" onclick="showSection('contacts')"><i class="fa-solid fa-address-book"></i> Contacts</button>
+  </div>
+  <div class="sidebar-footer">
+    <div class="progress-mini">
+      <div class="progress-mini-label"><span>Onboarding</span><span id="prog-pct">40%</span></div>
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="prog-bar" style="width:40%"></div></div>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()">
+      <i class="fa-solid fa-circle-half-stroke"></i> Toggle Light/Dark
+    </button>
+  </div>
+</nav>
+
+<!-- TOPBAR (mobile) -->
+<div id="topbar">
+  <button id="menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+  <span class="topbar-title">MIT Onboarding</span>
+  <button id="theme-btn-mobile" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+</div>
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+  <!-- SEARCH BAR -->
+  <div class="search-wrap">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="search-input" placeholder="Search FAQs, contacts, announcements...">
+  </div>
+  <div id="search-results" style="display:none; margin-bottom: 24px;"></div>
+
+  <!-- ══════════════════════════════ DASHBOARD ══════════════════════════════ -->
+  <section id="sec-dashboard" class="section active">
+    <div class="ticker-wrap">
+      <span class="ticker-label">📢 Live</span>
+      <div class="ticker-content"><span>🎉 Welcome Class of 2028! &nbsp;·&nbsp; Orientation Day 1 begins 26 July at 8:30 AM, Syndicate Hall &nbsp;·&nbsp; Document verification: 25 July, 10 AM–4 PM, Admin Block &nbsp;·&nbsp; Hostel reporting: 24–25 July &nbsp;·&nbsp; Classes commence: 5 August 2024</span></div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-badge"><i class="fa-solid fa-star"></i> Welcome to Manipal</div>
+      <h1>Hello, <em>First-Year</em><br>Scholar! 👋</h1>
+      <p>Your journey at MIT Bengaluru starts now. Complete your onboarding in a few easy steps and get ready for an extraordinary academic experience.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="showSection('documents')"><i class="fa-solid fa-file-check"></i> Complete Checklist</button>
+        <button class="btn btn-ghost" onclick="showSection('schedule')"><i class="fa-solid fa-calendar"></i> View Schedule</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>2024–25</strong><span>Academic Year</span></div>
+        <div class="hero-stat"><strong>5 Aug</strong><span>Classes Start</span></div>
+        <div class="hero-stat"><strong>3 Days</strong><span>Orientation</span></div>
+        <div class="hero-stat"><strong>15000+</strong><span>Student Family</span></div>
+      </div>
+    </div>
+
+    <!-- ONBOARDING PROGRESS -->
+    <div class="onboard-progress">
+      <h3><i class="fa-solid fa-chart-line" style="color:var(--accent)"></i> My Onboarding Progress</h3>
+      <div class="progress-steps">
+        <div class="progress-step done" title="Admission Confirmed">
+          <div class="step-dot"><i class="fa-solid fa-check"></i></div>
+          <div class="step-label">Admission</div>
+        </div>
+        <div class="progress-step done" title="Fee Paid">
+          <div class="step-dot"><i class="fa-solid fa-check"></i></div>
+          <div class="step-label">Fee Paid</div>
+        </div>
+        <div class="progress-step current" title="Document Submission">
+          <div class="step-dot">3</div>
+          <div class="step-label">Documents</div>
+        </div>
+        <div class="progress-step" title="Hostel Allotment">
+          <div class="step-dot">4</div>
+          <div class="step-label">Hostel</div>
+        </div>
+        <div class="progress-step" title="Orientation">
+          <div class="step-dot">5</div>
+          <div class="step-label">Orientation</div>
+        </div>
+        <div class="progress-step" title="Classes Begin">
+          <div class="step-dot">6</div>
+          <div class="step-label">Classes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <h3 style="font-size:16px; font-weight:800; margin-bottom:14px;">Quick Access</h3>
+    <div class="quick-grid">
+      <div class="quick-card" onclick="showSection('schedule')">
+        <div class="quick-icon" style="background:var(--accent-light); color:var(--accent)"><i class="fa-solid fa-calendar-days"></i></div>
+        <h4>Schedule</h4>
+        <p>Orientation program</p>
+      </div>
+      <div class="quick-card" onclick="showSection('documents')">
+        <div class="quick-icon" style="background:var(--gold-light); color:var(--gold)"><i class="fa-solid fa-folder-open"></i></div>
+        <h4>Documents</h4>
+        <p>Checklist & status</p>
+      </div>
+      <div class="quick-card" onclick="showSection('academic')">
+        <div class="quick-icon" style="background:var(--blue-light); color:var(--blue)"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h4>Academics</h4>
+        <p>Curriculum & LMS</p>
+      </div>
+      <div class="quick-card" onclick="showSection('campus')">
+        <div class="quick-icon" style="background:var(--green-light); color:var(--green)"><i class="fa-solid fa-building-columns"></i></div>
+        <h4>Campus Life</h4>
+        <p>Hostel, mess, labs</p>
+      </div>
+      <div class="quick-card" onclick="showSection('support')">
+        <div class="quick-icon" style="background:var(--purple-light); color:var(--purple)"><i class="fa-solid fa-hands-holding-heart"></i></div>
+        <h4>Support</h4>
+        <p>Anti-ragging, health</p>
+      </div>
+      <div class="quick-card" onclick="showSection('faq')">
+        <div class="quick-icon" style="background:var(--border); color:var(--text3)"><i class="fa-solid fa-circle-question"></i></div>
+        <h4>FAQs</h4>
+        <p>Common questions</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ SCHEDULE ══════════════════════════════ -->
+  <section id="sec-schedule" class="section">
+    <div class="page-header">
+      <div class="breadcrumb">Home / <span>Orientation Schedule</span></div>
+      <h2>🗓️ Orientation Schedule</h2>
+      <p>3-day orientation program — 26, 27 & 28 July 2024</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-day">
+        <div class="timeline-day-label">DAY 1 — Saturday, 26 July 2024</div>
+        <div class="tl-item">
+          <div class="tl-time">8:30 AM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Registration & ID Card Collection</h4>
+            <p>Collect your student ID, kit bag, and welcome materials</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Admin Block, Ground Floor</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9:30 AM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Institute Welcome Ceremony</h4>
+            <p>Address by Director, Pro-Chancellor & Dean Academics</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Syndicate Hall (Main Auditorium)</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:00 AM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Academic Briefing & Curriculum Overview</h4>
+            <p>Dean Academics explains semester structure, credits, and policies</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> LH-1, Academic Block A</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">1:00 PM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Lunch Break</h4>
+            <p>Welcome lunch for all first-year students and parents</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Central Mess, Block B</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">2:00 PM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Document Verification</h4>
+            <p>Submit all required documents; original + photocopy required</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Room 101–105, Admin Block</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">4:00 PM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Anti-Ragging & Student Welfare Session</h4>
+            <p>Mandatory session on anti-ragging policies, rights, and helpline</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Syndicate Hall</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-day">
+        <div class="timeline-day-label">DAY 2 — Sunday, 27 July 2024</div>
+        <div class="tl-item">
+          <div class="tl-time">9:00 AM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Department Orientation</h4>
+            <p>HOD addresses students; lab tour, faculty introduction</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Respective Department Blocks</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:00 AM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Clubs, Sports & Cultural Activities</h4>
+            <p>Student club stalls, teams, and events — explore & register!</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Student Activity Center (SAC)</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">1:00 PM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Lunch Break</h4>
+            <p>Cafeteria & mess options available</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Central Mess</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">2:30 PM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Innovation & Placement Cell Introduction</h4>
+            <p>Overview of internship, innovation lab, and career support</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> LH-3, Block C</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">4:00 PM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>ERP / LMS Portal Training</h4>
+            <p>How to use MU Connect, check timetable, attendance, and grades</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Computer Lab 2, Block D</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-day">
+        <div class="timeline-day-label">DAY 3 — Monday, 28 July 2024</div>
+        <div class="tl-item">
+          <div class="tl-time">9:00 AM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Guided Campus Tour</h4>
+            <p>Library, labs, medical center, gym, sports complex, hostel</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Starting from Admin Block</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:00 AM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Mentor–Mentee Meet</h4>
+            <p>Meet your assigned faculty mentor; networking with seniors</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Department Seminar Halls</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">2:00 PM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Open Q&A with Senior Students</h4>
+            <p>Ask anything about hostel, academics, and campus life</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Syndicate Hall</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">4:00 PM</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>Orientation Closing & Cultural Evening</h4>
+            <p>Performances, photo session, and closing remarks</p>
+            <div class="tl-venue"><i class="fa-solid fa-location-dot"></i> Outdoor Amphitheatre</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ DOCUMENTS ══════════════════════════════ -->
+  <section id="sec-documents" class="section">
+    <div class="page-header">
+      <div class="breadcrumb">Home / <span>Documents Checklist</span></div>
+      <h2>📁 Reporting & Documents</h2>
+      <p>Bring originals + 3 photocopies of each document. Click items to mark as done.</p>
+    </div>
+    <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; align-items:center;">
+      <button class="btn btn-primary" onclick="printChecklist()"><i class="fa-solid fa-print"></i> Print Checklist</button>
+      <span class="tag tag-green"><i class="fa-solid fa-circle-check"></i> Verified: 2</span>
+      <span class="tag tag-blue"><i class="fa-solid fa-clock"></i> Submitted: 3</span>
+      <span class="tag tag-gold"><i class="fa-solid fa-triangle-exclamation"></i> Pending: 4</span>
+    </div>
+    <div class="checklist" id="doc-checklist">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box checked"></div>
+        <div class="check-label"><strong>10th Marks Card (SSC)</strong> — Original + 3 copies</div>
+        <span class="check-status status-verified">✓ Verified</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box checked"></div>
+        <div class="check-label"><strong>12th Marks Card (PUC/HSC)</strong> — Original + 3 copies</div>
+        <span class="check-status status-verified">✓ Verified</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box checked"></div>
+        <div class="check-label"><strong>Admission Offer Letter</strong> — Printed copy required</div>
+        <span class="check-status status-submitted">Submitted</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box checked"></div>
+        <div class="check-label"><strong>Transfer Certificate (TC)</strong> — Original from school/college</div>
+        <span class="check-status status-submitted">Submitted</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box checked"></div>
+        <div class="check-label"><strong>Migration Certificate</strong> — If applicable</div>
+        <span class="check-status status-submitted">Submitted</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label"><strong>Aadhaar Card / Government ID Proof</strong> — Original + copies</div>
+        <span class="check-status status-pending">Pending</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label"><strong>Passport-size Photographs</strong> — 8 copies (white/blue background)</div>
+        <span class="check-status status-pending">Pending</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label"><strong>Anti-Ragging Affidavit</strong> — Signed by student & parent</div>
+        <span class="check-status status-pending">Pending</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label"><strong>Medical Fitness Certificate</strong> — From a registered MBBS doctor</div>
+        <span class="check-status status-pending">Pending</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label"><strong>JEE / CET / KCET Scorecard</strong> — Whichever applicable</div>
+        <span class="check-status status-pending">Pending</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label"><strong>Caste / Income Certificate</strong> — If applying for reservation or scholarship</div>
+        <span class="check-status status-pending">Pending</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label"><strong>Parent/Guardian ID Proof</strong> — Aadhaar / Passport / PAN</div>
+        <span class="check-status status-pending">Pending</span>
+      </div>
+    </div>
+    <div style="margin-top:20px; background:var(--gold-light); border:1px solid var(--gold); border-radius:var(--radius-sm); padding:14px 18px;">
+      <p style="font-size:13px; color:var(--gold); font-weight:600;"><i class="fa-solid fa-triangle-exclamation"></i> Important: Document verification is mandatory. Missing documents may delay hostel allotment and ID card issuance. Deadline: 26 July 2024, 4:00 PM</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ ACADEMIC ══════════════════════════════ -->
+  <section id="sec-academic" class="section">
+    <div class="page-header">
+      <div class="breadcrumb">Home / <span>Academic Information</span></div>
+      <h2>🎓 Academic Information</h2>
+      <p>Everything you need to know about your first year at MIT Bengaluru</p>
+    </div>
+    <div class="acad-grid" style="margin-bottom:28px;">
+      <div class="acad-card">
+        <div class="acad-icon">📚</div>
+        <h4>Curriculum Overview</h4>
+        <p>4-year B.Tech with 8 semesters. Credit-based system; minimum 160 credits to graduate.</p>
+        <ul>
+          <li>Core Engineering + Electives</li>
+          <li>Lab, Workshop & Projects</li>
+          <li>Internship in Sem 5</li>
+        </ul>
+      </div>
+      <div class="acad-card">
+        <div class="acad-icon">📅</div>
+        <h4>Attendance Policy</h4>
+        <p>Minimum <strong>75% attendance</strong> mandatory in each subject to appear in end-semester exams.</p>
+        <ul>
+          <li>Tracked via biometrics + MU Connect</li>
+          <li>Medical leaves need certificate</li>
+          <li>Defaulters listed by 10th week</li>
+        </ul>
+      </div>
+      <div class="acad-card">
+        <div class="acad-icon">📊</div>
+        <h4>Grading System (CBCS)</h4>
+        <p>Choice Based Credit System — GPA/CGPA scale of 10.</p>
+        <ul>
+          <li>O = 10 pts (≥90%), A+ = 9 (≥80%)</li>
+          <li>A = 8, B+ = 7, B = 6</li>
+          <li>No detention if ≥50% in each paper</li>
+        </ul>
+      </div>
+      <div class="acad-card">
+        <div class="acad-icon">🤝</div>
+        <h4>Mentor Support</h4>
+        <p>Every student is assigned a Faculty Mentor for academic & personal guidance.</p>
+        <ul>
+          <li>Bi-weekly 1-on-1 meetings</li>
+          <li>Career & counseling support</li>
+          <li>Contact via MU Connect portal</li>
+        </ul>
+      </div>
+      <div class="acad-card">
+        <div class="acad-icon">💻</div>
+        <h4>ERP / LMS Access</h4>
+        <p>MU Connect is your student portal for timetable, attendance, assignments, and grades.</p>
+        <ul>
+          <li>Login: muconnect.manipal.edu</li>
+          <li>ID = Student Roll Number</li>
+          <li>Pass = Date of Birth (first login)</li>
+        </ul>
+      </div>
+      <div class="acad-card">
+        <div class="acad-icon">📝</div>
+        <h4>Exam Pattern</h4>
+        <p>Continuous Internal Assessment (CIA) + End Semester Exam (ESE).</p>
+        <ul>
+          <li>CIA: 50 marks (Tests + Assignments)</li>
+          <li>ESE: 50 marks (3-hour exam)</li>
+          <li>Practical: 25 + 25 marks</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px; font-weight:800; margin-bottom:14px;">📋 First Semester Timetable Preview (CSE Branch — Sample)</h3>
+    <div class="timetable">
+      <div class="timetable-header">
+        <div>Time</div><div>Monday</div><div>Tuesday</div><div>Wednesday</div><div>Thursday</div><div>Friday</div>
+      </div>
+      <div class="timetable-row">
+        <div class="timetable-time timetable-cell">8:30–9:30</div>
+        <div class="timetable-cell maths">Engineering Maths I</div>
+        <div class="timetable-cell physics">Physics</div>
+        <div class="timetable-cell maths">Engineering Maths I</div>
+        <div class="timetable-cell physics">Physics</div>
+        <div class="timetable-cell">Eng. Graphics</div>
+      </div>
+      <div class="timetable-row">
+        <div class="timetable-time timetable-cell">9:30–10:30</div>
+        <div class="timetable-cell">Prog. Fundamentals (C)</div>
+        <div class="timetable-cell maths">Engineering Maths I</div>
+        <div class="timetable-cell">Prog. Fundamentals (C)</div>
+        <div class="timetable-cell">Eng. Graphics</div>
+        <div class="timetable-cell physics">Physics</div>
+      </div>
+      <div class="timetable-row">
+        <div class="timetable-time timetable-cell">10:45–11:45</div>
+        <div class="timetable-cell physics">Physics</div>
+        <div class="timetable-cell">Prog. Fundamentals (C)</div>
+        <div class="timetable-cell">English Communication</div>
+        <div class="timetable-cell">Prog. Fundamentals (C)</div>
+        <div class="timetable-cell maths">Engineering Maths I</div>
+      </div>
+      <div class="timetable-row">
+        <div class="timetable-time timetable-cell">11:45–12:45</div>
+        <div class="timetable-cell">English Communication</div>
+        <div class="timetable-cell">Eng. Graphics</div>
+        <div class="timetable-cell physics">Physics</div>
+        <div class="timetable-cell">English Communication</div>
+        <div class="timetable-cell">Prog. Fundamentals (C)</div>
+      </div>
+      <div class="timetable-row">
+        <div class="timetable-time timetable-cell">1:00–2:00</div>
+        <div class="timetable-cell break" style="grid-column:span 1">Lunch Break</div>
+        <div class="timetable-cell break">Lunch Break</div>
+        <div class="timetable-cell break">Lunch Break</div>
+        <div class="timetable-cell break">Lunch Break</div>
+        <div class="timetable-cell break">Lunch Break</div>
+      </div>
+      <div class="timetable-row">
+        <div class="timetable-time timetable-cell">2:00–5:00</div>
+        <div class="timetable-cell lab">Physics Lab (Batch A)</div>
+        <div class="timetable-cell workshop">Workshop / EG Lab</div>
+        <div class="timetable-cell lab">Prog. Lab (C) — Batch B</div>
+        <div class="timetable-cell lab">Prog. Lab (C) — Batch A</div>
+        <div class="timetable-cell workshop">Workshop Lab</div>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--text3); margin-top:10px;"><i class="fa-solid fa-circle-info"></i> This is a sample timetable. Official timetables are published on MU Connect before classes begin.</p>
+  </section>
+
+  <!-- ══════════════════════════════ CAMPUS ══════════════════════════════ -->
+  <section id="sec-campus" class="section">
+    <div class="page-header">
+      <div class="breadcrumb">Home / <span>Campus Life</span></div>
+      <h2>🏛️ Campus Life</h2>
+      <p>Everything about living and thriving at MIT Bengaluru</p>
+    </div>
+    <div class="campus-grid">
+      <div class="campus-card">
+        <div class="campus-card-header">
+          <div class="campus-card-icon">🏠</div>
+          <h4>Hostel & Accommodation</h4>
+        </div>
+        <ul class="campus-info">
+          <li>Separate boys' & girls' blocks on campus</li>
+          <li>Reporting: 24–25 July 2024</li>
+          <li>Warden available 24×7</li>
+          <li>Wi-Fi in all hostel rooms</li>
+          <li>Allotment via MIT Admissions portal</li>
+        </ul>
+        <span class="tag tag-green">Allotment: Online</span>
+      </div>
+      <div class="campus-card">
+        <div class="campus-card-header">
+          <div class="campus-card-icon">🍽️</div>
+          <h4>Mess & Dining</h4>
+        </div>
+        <ul class="campus-info">
+          <li>Breakfast: 7:00 AM – 9:00 AM</li>
+          <li>Lunch: 12:30 PM – 2:30 PM</li>
+          <li>Snacks: 4:30 PM – 6:00 PM</li>
+          <li>Dinner: 7:30 PM – 9:30 PM</li>
+          <li>Veg & non-veg options daily</li>
+        </ul>
+        <span class="tag tag-gold">Monthly mess fee: ₹4,200</span>
+      </div>
+      <div class="campus-card">
+        <div class="campus-card-header">
+          <div class="campus-card-icon">📚</div>
+          <h4>Central Library</h4>
+        </div>
+        <ul class="campus-info">
+          <li>Timing: 8 AM – 9 PM (Mon–Sat)</li>
+          <li>Sunday: 10 AM – 5 PM</li>
+          <li>25,000+ books + e-journals</li>
+          <li>24hr digital reading zone</li>
+          <li>ID card required for entry</li>
+        </ul>
+        <span class="tag tag-blue">Floor 1, Library Block</span>
+      </div>
+      <div class="campus-card">
+        <div class="campus-card-header">
+          <div class="campus-card-icon">⚽</div>
+          <h4>Sports & Recreation</h4>
+        </div>
+        <ul class="campus-info">
+          <li>Cricket, Football, Basketball courts</li>
+          <li>Badminton & Table Tennis halls</li>
+          <li>Swimming pool (Olympic size)</li>
+          <li>Fully equipped gymnasium</li>
+          <li>Inter-college sports events (MITSmash)</li>
+        </ul>
+        <span class="tag tag-green">Open: 6 AM – 8 PM</span>
+      </div>
+      <div class="campus-card">
+        <div class="campus-card-header">
+          <div class="campus-card-icon">🧪</div>
+          <h4>Labs & Innovation</h4>
+        </div>
+        <ul class="campus-info">
+          <li>350+ well-equipped labs on campus</li>
+          <li>MAHE Innovation Center (MIC)</li>
+          <li>Fab Lab with 3D printers & CNC</li>
+          <li>Coding labs open after hours</li>
+          <li>IoT, Robotics & AI labs</li>
+        </ul>
+        <span class="tag tag-purple">Access via student ID</span>
+      </div>
+      <div class="campus-card">
+        <div class="campus-card-header">
+          <div class="campus-card-icon">🎭</div>
+          <h4>Student Clubs</h4>
+        </div>
+        <ul class="campus-info">
+          <li>40+ technical & cultural clubs</li>
+          <li>IEEE, ACM, Robotics, Coding Club</li>
+          <li>Music, Dance, Drama, Photography</li>
+          <li>Revels (Annual Fest) in March</li>
+          <li>TechTatva (Tech Fest) in October</li>
+        </ul>
+        <span class="tag tag-red">Register at SAC Day 2!</span>
+      </div>
+      <div class="campus-card">
+        <div class="campus-card-header">
+          <div class="campus-card-icon">🚌</div>
+          <h4>Transport</h4>
+        </div>
+        <ul class="campus-info">
+          <li>College buses to Bengaluru city areas</li>
+          <li>Routes via Jayanagar, Koramangala, Whitefield</li>
+          <li>Bus pass available at Transport Office</li>
+          <li>Emergency taxi service available</li>
+        </ul>
+        <span class="tag tag-blue">Transport Office: 080-2846 1234</span>
+      </div>
+      <div class="campus-card">
+        <div class="campus-card-header">
+          <div class="campus-card-icon">🏥</div>
+          <h4>Medical Facilities</h4>
+        </div>
+        <ul class="campus-info">
+          <li>24×7 campus health center</li>
+          <li>Full-time doctors & nurses on duty</li>
+          <li>Ambulance on campus</li>
+          <li>Tie-up with Manipal Hospital Bengaluru</li>
+          <li>Free OPD for all students</li>
+        </ul>
+        <span class="tag tag-red">Emergency: +91 80 2846 0000</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ SUPPORT ══════════════════════════════ -->
+  <section id="sec-support" class="section">
+    <div class="page-header">
+      <div class="breadcrumb">Home / <span>Student Support</span></div>
+      <h2>💛 Student Support</h2>
+      <p>You are never alone at MIT. We are here for you — always.</p>
+    </div>
+    <div class="emergency-banner">
+      <i class="fa-solid fa-phone-volume"></i>
+      <div>
+        <h3>🚨 Anti-Ragging Helpline — Available 24×7</h3>
+        <p>Report any incident immediately. Completely confidential. No retaliation guaranteed.</p>
+        <strong>1800-180-5522 (Toll Free) &nbsp;|&nbsp; +91 80 2846 5555</strong>
+      </div>
+    </div>
+    <div class="support-grid">
+      <div class="support-card" style="background:var(--accent-light); border-color:var(--accent);">
+        <div style="font-size:28px;">🛡️</div>
+        <h4 style="color:var(--accent)">Anti-Ragging Cell</h4>
+        <p style="color:var(--text2)">Zero-tolerance policy. Ragging is a criminal offence. Report instantly — by call, email, or in person.</p>
+        <div class="hotline" style="color:var(--accent)">1800-180-5522</div>
+      </div>
+      <div class="support-card" style="background:var(--purple-light); border-color:var(--purple);">
+        <div style="font-size:28px;">🧠</div>
+        <h4 style="color:var(--purple)">Counseling Center</h4>
+        <p style="color:var(--text2)">Professional counselors for academic stress, mental health, homesickness, and personal challenges.</p>
+        <div class="hotline" style="color:var(--purple)">Ext: 4455</div>
+      </div>
+      <div class="support-card" style="background:var(--green-light); border-color:var(--green);">
+        <div style="font-size:28px;">🏥</div>
+        <h4 style="color:var(--green)">Health Center</h4>
+        <p style="color:var(--text2)">Free OPD, medicines, and first-aid 24×7. Referral to Manipal Hospital for emergencies.</p>
+        <div class="hotline" style="color:var(--green)">Ext: 3300</div>
+      </div>
+      <div class="support-card" style="background:var(--blue-light); border-color:var(--blue);">
+        <div style="font-size:28px;">📋</div>
+        <h4 style="color:var(--blue)">Grievance Redressal</h4>
+        <p style="color:var(--text2)">File academic, hostel, or administrative grievances through the online portal or Dean's office.</p>
+        <div class="hotline" style="color:var(--blue)">grievance@mitblr.ac.in</div>
+      </div>
+      <div class="support-card" style="background:var(--gold-light); border-color:var(--gold);">
+        <div style="font-size:28px;">👩‍🎓</div>
+        <h4 style="color:var(--gold)">Student Welfare Office</h4>
+        <p style="color:var(--text2)">Scholarships, financial aid, student ID issues, event support, and general welfare matters.</p>
+        <div class="hotline" style="color:var(--gold)">welfare@mitblr.ac.in</div>
+      </div>
+      <div class="support-card" style="background:var(--surface); border-color:var(--border);">
+        <div style="font-size:28px;">👮</div>
+        <h4>Campus Security</h4>
+        <p style="color:var(--text2)">24×7 security personnel deployed across all campus zones, hostels, and entry/exit gates.</p>
+        <div class="hotline" style="color:var(--text)">+91 80 2846 9999</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ ANNOUNCEMENTS ══════════════════════════════ -->
+  <section id="sec-announcements" class="section">
+    <div class="page-header">
+      <div class="breadcrumb">Home / <span>Announcements</span></div>
+      <h2>📢 Announcements</h2>
+      <p>Stay updated with all official notices from MIT Bengaluru</p>
+    </div>
+    <div class="ann-list" id="ann-list">
+      <div class="ann-item">
+        <div class="ann-dot" style="background:var(--accent)"></div>
+        <div class="ann-content">
+          <h4>🎉 Orientation Program Begins Tomorrow — 26 July 2024</h4>
+          <p>All first-year B.Tech students must report to Syndicate Hall by 8:30 AM with their student ID and orientation kit. Attendance is mandatory for all 3 days.</p>
+          <div class="ann-date"><i class="fa-regular fa-clock"></i> Posted: 25 July 2024, 6:00 PM</div>
+        </div>
+        <span class="tag tag-red">Urgent</span>
+      </div>
+      <div class="ann-item">
+        <div class="ann-dot" style="background:var(--gold)"></div>
+        <div class="ann-content">
+          <h4>📁 Document Verification: 26 July, 2 PM – 5 PM</h4>
+          <p>Report to Rooms 101–105 in the Admin Block for document verification. Carry originals and 3 sets of photocopies of all required documents.</p>
+          <div class="ann-date"><i class="fa-regular fa-clock"></i> Posted: 24 July 2024, 4:00 PM</div>
+        </div>
+        <span class="tag tag-gold">Important</span>
+      </div>
+      <div class="ann-item">
+        <div class="ann-dot" style="background:var(--blue)"></div>
+        <div class="ann-content">
+          <h4>🏠 Hostel Reporting: 24–25 July 2024</h4>
+          <p>Students with hostel allotment must report between 9 AM and 6 PM on either day. Download allotment letter from the MIT Admissions portal before arriving.</p>
+          <div class="ann-date"><i class="fa-regular fa-clock"></i> Posted: 22 July 2024, 11:00 AM</div>
+        </div>
+        <span class="tag tag-blue">Hostel</span>
+      </div>
+      <div class="ann-item">
+        <div class="ann-dot" style="background:var(--green)"></div>
+        <div class="ann-content">
+          <h4>📖 Classes Commence: 5 August 2024</h4>
+          <p>Regular academic classes for Semester 1 begin on 5 August 2024. Final timetables will be published on MU Connect by 1 August 2024. Please log in and check.</p>
+          <div class="ann-date"><i class="fa-regular fa-clock"></i> Posted: 20 July 2024, 10:00 AM</div>
+        </div>
+        <span class="tag tag-green">Academic</span>
+      </div>
+      <div class="ann-item">
+        <div class="ann-dot" style="background:var(--purple)"></div>
+        <div class="ann-content">
+          <h4>💻 ERP Portal Activation for New Students</h4>
+          <p>New students can activate their MU Connect accounts using roll number and date of birth. Visit muconnect.manipal.edu. Help desk available at LH-2 during orientation.</p>
+          <div class="ann-date"><i class="fa-regular fa-clock"></i> Posted: 19 July 2024, 2:00 PM</div>
+        </div>
+        <span class="tag tag-purple">IT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ FAQs ══════════════════════════════ -->
+  <section id="sec-faq" class="section">
+    <div class="page-header">
+      <div class="breadcrumb">Home / <span>FAQs</span></div>
+      <h2>❓ Frequently Asked Questions</h2>
+      <p>Everything students and parents ask — answered simply</p>
+    </div>
+    <div class="accordion" id="faq-list">
+      <div class="acc-item" data-q="When do classes start?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">When do classes start?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">Regular academic classes for Semester 1 begin on <strong>5 August 2024</strong>. The first 3 days (26–28 July) are dedicated to orientation. Please check MU Connect for your official timetable from 1 August 2024.</div></div>
+      </div>
+      <div class="acc-item" data-q="What documents should I bring for reporting?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">What documents should I bring for reporting?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">You must bring: 10th and 12th mark sheets, admission letter, transfer certificate, Aadhaar card, 8 passport-size photos, anti-ragging affidavit (signed by student and parent), and a medical fitness certificate from an MBBS doctor. Carry originals + 3 photocopies.</div></div>
+      </div>
+      <div class="acc-item" data-q="How do I get my hostel allotment details?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">How do I get my hostel allotment details?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">Hostel allotment letters are uploaded to the MIT Admissions portal (admissions.mitblr.ac.in). Log in with your application number and download your allotment letter. Report to the hostel office on 24 or 25 July between 9 AM and 6 PM. Contact hosteloffice@mitblr.ac.in for queries.</div></div>
+      </div>
+      <div class="acc-item" data-q="Are orientation sessions mandatory?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">Are orientation sessions mandatory?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">Yes. <strong>Attendance in all 3 days of orientation (26–28 July) is compulsory</strong> for all first-year students. Attendance is marked daily and is factored into your student record. Medical emergencies should be reported to the orientation coordinator immediately.</div></div>
+      </div>
+      <div class="acc-item" data-q="Whom should I contact for academic support?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">Whom should I contact for academic support?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">Your first point of contact is your <strong>assigned Faculty Mentor</strong>. For academic issues, contact your department's Academic Coordinator. For ERP/portal problems, visit the IT Help Desk in LH-2 during orientation. Email: academics@mitblr.ac.in</div></div>
+      </div>
+      <div class="acc-item" data-q="What is the attendance requirement?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">What is the minimum attendance required?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">Students must maintain <strong>minimum 75% attendance</strong> in each subject to be eligible to appear in the end-semester examination. Attendance below 65% may result in detention. Attendance is tracked digitally via biometrics and MU Connect.</div></div>
+      </div>
+      <div class="acc-item" data-q="How does the grading system work?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">How does the grading system work at MIT?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">MIT uses the <strong>CBCS (Choice Based Credit System)</strong> with a 10-point GPA scale. Grades range from O (Outstanding, 10 pts) to F (Fail). Internal assessments contribute 50% and end-semester exams contribute 50% of the final grade. CGPA is calculated at the end of each semester.</div></div>
+      </div>
+      <div class="acc-item" data-q="Can parents attend orientation?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">Can parents attend the orientation program?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">Yes! Parents are welcome to attend the <strong>Day 1 Welcome Ceremony at Syndicate Hall</strong> at 9:30 AM. A separate parent interaction session is planned on Day 1 at 2:00 PM with the Director and Dean. Parents will need a visitor pass from the security gate.</div></div>
+      </div>
+      <div class="acc-item" data-q="How do I access the Wi-Fi on campus?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">How do I access campus Wi-Fi?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">Campus Wi-Fi (SSID: MITBlr_Secure) is available across all buildings and hostels. Connect using your MU Connect login credentials. Your account is activated after document verification. For support, contact the IT Help Desk at itsupport@mitblr.ac.in or Ext: 4400.</div></div>
+      </div>
+      <div class="acc-item" data-q="What should I do if I face ragging?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">What should I do if I face ragging or bullying?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">Report immediately to the <strong>Anti-Ragging Cell</strong> at 1800-180-5522 (toll-free, 24×7). You can also email antiragging@mitblr.ac.in or speak directly to your warden, faculty mentor, or any staff member. All reports are confidential. MIT has a strict zero-tolerance policy and disciplinary action is swift.</div></div>
+      </div>
+      <div class="acc-item" data-q="Is there a student counselor available?">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <i class="fa-solid fa-circle-question" style="color:var(--accent)"></i>
+          <div class="acc-q">Is a student counselor available on campus?</div>
+          <i class="fa-solid fa-chevron-down acc-icon"></i>
+        </div>
+        <div class="acc-body"><div class="acc-body-inner">Yes. MIT Bengaluru has <strong>full-time professional counselors</strong> on campus available Monday–Saturday, 9 AM–5 PM. Walk-in sessions are available or book via the student welfare portal. Evening and emergency counseling slots are also available by appointment. All sessions are completely confidential.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ CONTACTS ══════════════════════════════ -->
+  <section id="sec-contacts" class="section">
+    <div class="page-header">
+      <div class="breadcrumb">Home / <span>Contacts</span></div>
+      <h2>📞 Important Contacts</h2>
+      <p>Save these numbers and emails before you arrive on campus</p>
+    </div>
+    <div class="contact-grid" id="contact-list">
+      <div class="contact-card">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,var(--accent),var(--gold))">AO</div>
+        <div>
+          <div class="contact-name">Admissions Office</div>
+          <div class="contact-role">Enrollment & General Queries</div>
+        </div>
+        <div class="contact-info">
+          <a href="tel:08028461234"><i class="fa-solid fa-phone"></i> 080-2846-1234</a>
+          <a href="mailto:admissions@mitblr.ac.in"><i class="fa-solid fa-envelope"></i> admissions@mitblr.ac.in</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,var(--blue),var(--purple))">OC</div>
+        <div>
+          <div class="contact-name">Dr. Kavitha Reddy</div>
+          <div class="contact-role">Orientation Coordinator</div>
+        </div>
+        <div class="contact-info">
+          <a href="tel:08028465678"><i class="fa-solid fa-phone"></i> 080-2846-5678</a>
+          <a href="mailto:orientation@mitblr.ac.in"><i class="fa-solid fa-envelope"></i> orientation@mitblr.ac.in</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#2a7a4b,#40c074)">HO</div>
+        <div>
+          <div class="contact-name">Hostel Office</div>
+          <div class="contact-role">Allotment & Warden Queries</div>
+        </div>
+        <div class="contact-info">
+          <a href="tel:08028463300"><i class="fa-solid fa-phone"></i> 080-2846-3300</a>
+          <a href="mailto:hostel@mitblr.ac.in"><i class="fa-solid fa-envelope"></i> hostel@mitblr.ac.in</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,var(--gold),#f0a040)">AA</div>
+        <div>
+          <div class="contact-name">Academic Affairs Office</div>
+          <div class="contact-role">Timetable, Exams, Grades</div>
+        </div>
+        <div class="contact-info">
+          <a href="tel:08028464455"><i class="fa-solid fa-phone"></i> 080-2846-4455</a>
+          <a href="mailto:academics@mitblr.ac.in"><i class="fa-solid fa-envelope"></i> academics@mitblr.ac.in</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,var(--purple),#c084fc)">SW</div>
+        <div>
+          <div class="contact-name">Student Welfare Office</div>
+          <div class="contact-role">Scholarships, Grievances</div>
+        </div>
+        <div class="contact-info">
+          <a href="tel:08028462200"><i class="fa-solid fa-phone"></i> 080-2846-2200</a>
+          <a href="mailto:welfare@mitblr.ac.in"><i class="fa-solid fa-envelope"></i> welfare@mitblr.ac.in</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#e74c3c,#c0392b)">AR</div>
+        <div>
+          <div class="contact-name">Anti-Ragging Cell</div>
+          <div class="contact-role">24×7 Emergency Support</div>
+        </div>
+        <div class="contact-info">
+          <a href="tel:18001805522"><i class="fa-solid fa-phone"></i> 1800-180-5522 (Toll Free)</a>
+          <a href="mailto:antiragging@mitblr.ac.in"><i class="fa-solid fa-envelope"></i> antiragging@mitblr.ac.in</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#27ae60,#2ecc71)">HC</div>
+        <div>
+          <div class="contact-name">Health Center</div>
+          <div class="contact-role">Medical Emergencies</div>
+        </div>
+        <div class="contact-info">
+          <a href="tel:08028460000"><i class="fa-solid fa-phone"></i> 080-2846-0000</a>
+          <a href="mailto:health@mitblr.ac.in"><i class="fa-solid fa-envelope"></i> health@mitblr.ac.in</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#3498db,#2980b9)">IT</div>
+        <div>
+          <div class="contact-name">IT Help Desk</div>
+          <div class="contact-role">ERP, Wi-Fi, Portal Help</div>
+        </div>
+        <div class="contact-info">
+          <a href="tel:08028464400"><i class="fa-solid fa-phone"></i> 080-2846-4400</a>
+          <a href="mailto:itsupport@mitblr.ac.in"><i class="fa-solid fa-envelope"></i> itsupport@mitblr.ac.in</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#8e44ad,#9b59b6)">PM</div>
+        <div>
+          <div class="contact-name">Prof. Arun Sharma</div>
+          <div class="contact-role">Faculty Mentor — CSE (Batch A)</div>
+        </div>
+        <div class="contact-info">
+          <a href="tel:08028464567"><i class="fa-solid fa-phone"></i> 080-2846-4567</a>
+          <a href="mailto:arun.sharma@mitblr.ac.in"><i class="fa-solid fa-envelope"></i> arun.sharma@mitblr.ac.in</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#e67e22,#d35400)">CC</div>
+        <div>
+          <div class="contact-name">Ms. Priya Nair</div>
+          <div class="contact-role">Student Counselor</div>
+        </div>
+        <div class="contact-info">
+          <a href="tel:08028464456"><i class="fa-solid fa-phone"></i> 080-2846-4456</a>
+          <a href="mailto:counseling@mitblr.ac.in"><i class="fa-solid fa-envelope"></i> counseling@mitblr.ac.in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ── NAVIGATION ──
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) {
+      n.classList.add('active');
+    }
+  });
+  closeSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('search-results').style.display = 'none';
+  document.getElementById('search-input').value = '';
+}
+
+// ── SIDEBAR ──
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').style.display =
+    document.getElementById('sidebar').classList.contains('open') ? 'block' : 'none';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').style.display = 'none';
+}
+
+// ── THEME ──
+function toggleTheme() {
+  const html = document.documentElement;
+  html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+
+// ── CHECKLIST ──
+function toggleCheck(item) {
+  const box = item.querySelector('.check-box');
+  box.classList.toggle('checked');
+  updateProgress();
+}
+function updateProgress() {
+  const total = document.querySelectorAll('#doc-checklist .check-box').length;
+  const done = document.querySelectorAll('#doc-checklist .check-box.checked').length;
+  const stepsTotal = 6;
+  const stepsDone = 2 + Math.round((done / total) * 4);
+  const pct = Math.round((stepsDone / stepsTotal) * 100);
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-bar').style.width = pct + '%';
+}
+
+// ── PRINT CHECKLIST ──
+function printChecklist() {
+  window.print();
+}
+
+// ── ACCORDION ──
+function toggleAcc(header) {
+  const item = header.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── SEARCH ──
+const searchData = [
+  { type: 'faq', title: 'When do classes start?', body: 'Regular academic classes for Semester 1 begin on 5 August 2024. Check MU Connect from 1 August.', section: 'faq' },
+  { type: 'faq', title: 'What documents should I bring?', body: '10th, 12th mark sheets, admission letter, TC, Aadhaar, 8 photos, anti-ragging affidavit, medical certificate.', section: 'faq' },
+  { type: 'faq', title: 'How do I get hostel allotment?', body: 'Log in to admissions.mitblr.ac.in and download your hostel allotment letter.', section: 'faq' },
+  { type: 'faq', title: 'Are orientation sessions mandatory?', body: 'Yes, all 3 days of orientation are compulsory for first-year students.', section: 'faq' },
+  { type: 'faq', title: 'What is the attendance requirement?', body: 'Minimum 75% attendance required in each subject.', section: 'faq' },
+  { type: 'announcement', title: 'Orientation begins 26 July 2024', body: 'All first-year students must report to Syndicate Hall by 8:30 AM.', section: 'announcements' },
+  { type: 'announcement', title: 'Document verification: 26 July', body: 'Report to Rooms 101–105, Admin Block with originals and 3 photocopies.', section: 'announcements' },
+  { type: 'announcement', title: 'Hostel reporting: 24–25 July', body: 'Report between 9 AM and 6 PM. Download allotment letter from admissions portal.', section: 'announcements' },
+  { type: 'announcement', title: 'Classes commence: 5 August 2024', body: 'Timetables available on MU Connect from 1 August.', section: 'announcements' },
+  { type: 'contact', title: 'Admissions Office', body: '080-2846-1234 | admissions@mitblr.ac.in', section: 'contacts' },
+  { type: 'contact', title: 'Anti-Ragging Cell — 24×7', body: '1800-180-5522 | antiragging@mitblr.ac.in', section: 'contacts' },
+  { type: 'contact', title: 'Health Center', body: '080-2846-0000 | health@mitblr.ac.in', section: 'contacts' },
+  { type: 'contact', title: 'Student Counselor Ms. Priya Nair', body: '080-2846-4456 | counseling@mitblr.ac.in', section: 'contacts' },
+  { type: 'contact', title: 'IT Help Desk', body: '080-2846-4400 | itsupport@mitblr.ac.in', section: 'contacts' },
+];
+
+document.getElementById('search-input').addEventListener('input', function () {
+  const q = this.value.trim().toLowerCase();
+  const resultsBox = document.getElementById('search-results');
+  if (!q || q.length < 2) { resultsBox.style.display = 'none'; return; }
+  const hits = searchData.filter(d => d.title.toLowerCase().includes(q) || d.body.toLowerCase().includes(q));
+  if (!hits.length) {
+    resultsBox.style.display = 'block';
+    resultsBox.innerHTML = '<div style="padding:16px 18px; color:var(--text3); font-size:13.5px;">No results found for "<strong>' + q + '</strong>"</div>';
+    return;
+  }
+  const typeColors = { faq: 'tag-blue', announcement: 'tag-red', contact: 'tag-green' };
+  const typeLabels = { faq: 'FAQ', announcement: 'Announcement', contact: 'Contact' };
+  resultsBox.style.display = 'block';
+  resultsBox.innerHTML = '<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">' +
+    '<div style="padding:10px 16px;font-size:11.5px;font-weight:700;color:var(--text3);border-bottom:1px solid var(--border);">SEARCH RESULTS — ' + hits.length + ' found</div>' +
+    hits.map(h => `<div style="padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;gap:12px;align-items:center;transition:background .2s" onclick="showSection('${h.section}')" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background='transparent'">
+      <div style="flex:1"><div style="font-size:13.5px;font-weight:600;color:var(--text)">${h.title}</div><div style="font-size:12px;color:var(--text3);margin-top:2px">${h.body.substring(0, 90)}${h.body.length>90?'…':''}</div></div>
+      <span class="tag ${typeColors[h.type]}">${typeLabels[h.type]}</span>
+    </div>`).join('') + '</div>';
+});
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.search-wrap') && !e.target.closest('#search-results')) {
+    document.getElementById('search-results').style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
